@@ -1,0 +1,39 @@
+# Should I Fly a Kite?
+
+> Should I Fly a Kite? is a free kite-flying weather checker. It scores real-time wind, gusts, rain and temperature out of 100 for any location and answers one question: should you fly a kite right now? It also publishes monthly climate averages and kite scores for hundreds of cities, plus filterable "best cities to fly a kite" pages and wind statistics.
+
+## Key pages
+
+- [Forecast](https://shouldiflyakite.com/): enter a location, get a live 0–100 kite score and a yes / eh / nope verdict, with a two-day hourly timeline and best-window pick.
+- [Cities](https://shouldiflyakite.com/cities): find the best cities to fly a kite by month, region and wind; every combination has its own shareable page.
+- [City forecast](https://shouldiflyakite.com/city/london): live forecast for one city.
+- [Best time to fly a kite](https://shouldiflyakite.com/city/london/best-time-to-fly-a-kite): month-by-month kite score for a city.
+- [Statistics](https://shouldiflyakite.com/statistics): kite flying statistics 2026 — windiest cities, best kite cities, good kite days per year.
+- [Guides](https://shouldiflyakite.com/guides): how to read the wind, choose a kite, and where to fly.
+
+## How scoring works
+
+A 0–100 kite score is computed from four factors: wind speed 45%, gusts 25%, rain 20%, temperature 10%. 80+ is a YES, 50–79 is an EH, under 50 is a NOPE. Ideal kite wind is 8–25 mph; gusts over ~31 mph or strong rain cap the score.
+
+## API
+
+Base URL: `https://shouldiflyakite.com`
+
+- `GET /openapi.json` — machine-readable OpenAPI 3.0 spec for all endpoints below.
+- `GET /api/weather?lat={lat}&lon={lon}` — live Open-Meteo forecast for a coordinate (current conditions + 2-day hourly), proxied from Open-Meteo. Response is the standard Open-Meteo JSON.
+- `GET /api/climate` — full baked monthly climate dataset (all cities): `[{name, country, slug, source, months:[{month, temp_c, precip_mm, wind_mph, gust_mph, good_days}]}]`.
+- `GET /api/climate?city={slug}` — monthly climate for a single city slug (e.g. `london`).
+- `GET /api/geocode?q={name}` — city search, proxied from Open-Meteo geocoding.
+
+Scores are computed server-side; the monthly `good_days` field counts days with wind 8–25 mph, gusts under 31 mph and under 2 mm rain.
+
+## Markdown
+
+Every content page (city, best-time, locations, cities/filters, statistics, guides) can be fetched as clean markdown by sending `Accept: text/markdown`. The homepage is HTML-only.
+
+## Data
+
+- City list: `cities.json` (536 cities with lat/lon).
+- Climate: `climate.json`, monthly averages over ~3 years of daily Open-Meteo data, baked at build time. `good_days` = days fitting the ideal kite window.
+
+No cookies, no tracking, no accounts.
