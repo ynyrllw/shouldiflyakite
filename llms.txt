@@ -10,6 +10,11 @@
 - [Best time to fly a kite](https://shouldiflyakite.com/city/london/best-time-to-fly-a-kite): month-by-month kite score for a city.
 - [Statistics](https://shouldiflyakite.com/statistics): kite flying statistics 2026 — windiest cities, best kite cities, good kite days per year.
 - [Guides](https://shouldiflyakite.com/guides): how to read the wind, choose a kite, and where to fly.
+- [Glossary](https://shouldiflyakite.com/glossary): what kite score, wind gusts, the Beaufort scale, knots, precipitation, a good kite day and the types of kites actually mean.
+- [Comparisons](https://shouldiflyakite.com/compare): diamond vs delta, stunt vs single-line, fiberglass vs carbon spars — with a clear buy verdict.
+- [Best kite weather apps](https://shouldiflyakite.com/kite-weather-apps): an honest comparison of kite weather apps, our own included.
+- [Methodology](https://shouldiflyakite.com/methodology): exact kite score weights, safety caps, good-kite-day definition and how live and monthly scores differ.
+- [About](https://shouldiflyakite.com/about): who built the site, data sources, contact and GitHub repo.
 
 ## How scoring works
 
@@ -29,11 +34,11 @@ Scores are computed server-side; the monthly `good_days` field counts days with 
 
 ## Markdown
 
-Every content page (city, best-time, locations, cities/filters, statistics, guides) can be fetched as clean markdown by sending `Accept: text/markdown`. The homepage is HTML-only.
+Every content page (city, best-time, locations, cities/filters, statistics, guides, glossary, comparisons, kite-weather-apps, about, methodology) can be fetched as clean markdown by sending `Accept: text/markdown`. The homepage is HTML-only.
 
 ## Data
 
 - City list: `cities.json` (536 cities with lat/lon).
 - Climate: `climate.json`, monthly averages over ~3 years of daily Open-Meteo data, baked at build time. `good_days` = days fitting the ideal kite window.
 
-No cookies, no tracking, no accounts.
+No cookies or accounts; privacy-friendly aggregate analytics only (Umami).
